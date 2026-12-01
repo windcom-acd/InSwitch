@@ -294,3 +294,9 @@ inswitch.exe --slave 192.168.1.20:45873 --code ABCD1234EFGH5678 --tray
 - **Stuck pointer/keys**: press `Ctrl+Alt+Esc`; if the network is gone, both
   sides release automatically within a few seconds.
 - **Port already in use**: change the port on both sides and reconnect.
+
+## License
+
+InSwitch is open source under the [MIT License](LICENSE): you may use, copy,
+modify and distribute it, including commercially, as long as the copyright
+notice is kept. It comes without warranty.

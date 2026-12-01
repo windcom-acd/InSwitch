@@ -1,6 +1,6 @@
 [package]
 name = "inswitch"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 description = "Encrypted keyboard/mouse/clipboard sharing for Windows"
 license = "MIT"

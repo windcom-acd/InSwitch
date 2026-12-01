@@ -79,12 +79,16 @@ Write-Host 'Building the installer...'
 & $iscc /Q "/DAppVersion=$version" installer\InSwitch.iss
 if ($LASTEXITCODE -ne 0) { throw 'Inno Setup failed' }
 $setup = Join-Path $root 'dist\InSwitch-Setup.exe'
+# Portable copy for running without installing.
+$portable = Join-Path $root 'dist\InSwitch-Portable.exe'
+Copy-Item $exe $portable -Force
 Write-Host "Built: $distExe" -ForegroundColor Green
 Write-Host "Built: $setup" -ForegroundColor Green
+Write-Host "Built: $portable" -ForegroundColor Green
 
 if ($Publish) {
     Write-Host "Publishing $tag to $Repo..."
-    $ghArgs = @('release', 'create', $tag, $setup, '--repo', $Repo, '--title', "InSwitch $version")
+    $ghArgs = @('release', 'create', $tag, $setup, $portable, '--repo', $Repo, '--title', "InSwitch $version")
     if ($Notes) { $ghArgs += @('--notes', $Notes) } else { $ghArgs += '--generate-notes' }
     & gh @ghArgs
     if ($LASTEXITCODE -ne 0) { throw 'Publishing failed' }

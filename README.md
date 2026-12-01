@@ -3,8 +3,11 @@
 A small Windows clone of Input Director: use one keyboard and mouse to control
 two (or more) PCs on the same network, and share the clipboard between them.
 
-InSwitch is written in Rust and ships as a single portable `inswitch.exe`
-with a tray icon and a Windows 11 style settings window.
+InSwitch is written in Rust and has a tray icon and a Windows 11 style
+settings window. Download it from
+[Releases](https://github.com/windcom-acd/InSwitch/releases/latest) as an
+installer (`InSwitch-Setup.exe`, recommended) or as a portable
+`InSwitch-Portable.exe` that runs without installing.
 
 ## Screenshots
 

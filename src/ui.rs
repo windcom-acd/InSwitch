@@ -712,7 +712,7 @@ impl App {
             notice: None,
             monitors: monitors::list(),
             monitors_at: Instant::now(),
-            addresses: local_addresses(),
+            addresses: if demo_mode() { vec!["192.168.1.20".into()] } else { local_addresses() },
             show_code: false,
             palette,
             accent,
@@ -1260,7 +1260,7 @@ impl App {
                     ui.add_space(4.0);
                     let mut details = vec![format!("This PC is the {role}")];
                     if !peer.is_empty() {
-                        details.push(format!("Peer {peer}"));
+                        details.push(format!("Peer {}", demo_text(&peer)));
                     }
                     if let Some(ms) = latency.filter(|_| connected) {
                         details.push(format!("Latency {ms} ms"));
@@ -2011,7 +2011,11 @@ impl App {
             p,
             glyph::FOLDER,
             "Received files",
-            &folder.display().to_string(),
+            &if demo_mode() {
+                r"%USERPROFILE%\Downloads\InSwitch".to_string()
+            } else {
+                folder.display().to_string()
+            },
             |ui| {
                 if button(ui, "Open folder").clicked() {
                     let _ = std::fs::create_dir_all(&folder);
@@ -2575,6 +2579,25 @@ fn layout_editor(
         ui.ctx().request_repaint();
     }
     result
+}
+
+/// Debug builds with INPUTSWITCH_DEMO set show sample network addresses, for
+/// screenshots of two copies running on one PC.
+fn demo_mode() -> bool {
+    cfg!(debug_assertions) && std::env::var_os("INPUTSWITCH_DEMO").is_some()
+}
+
+fn demo_text(text: &str) -> String {
+    if demo_mode() {
+        let mut out = text.replace("127.0.0.1", "192.168.1.21");
+        if let Some(i) = out.find("192.168.1.21:") {
+            let end = out[i + 13..].find(|c: char| !c.is_ascii_digit()).map(|e| i + 13 + e).unwrap_or(out.len());
+            out.replace_range(i + 13..end, "46901");
+        }
+        out
+    } else {
+        text.to_string()
+    }
 }
 
 fn local_addresses() -> Vec<String> {

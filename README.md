@@ -6,6 +6,19 @@ two (or more) PCs on the same network, and share the clipboard between them.
 InSwitch is written in Rust and ships as a single portable `inswitch.exe`
 with a tray icon and a Windows 11 style settings window.
 
+## Screenshots
+
+| | |
+|---|---|
+| ![Home](docs/screenshots/home.png) | ![Monitor setup](docs/screenshots/layout.png) |
+| **Home**: connection status and quick actions | **Monitor setup**: drag the PCs into place |
+| ![Mouse & transitions](docs/screenshots/transitions.png) | ![Shortcuts](docs/screenshots/shortcuts.png) |
+| **Mouse & transitions** | **Shortcuts** |
+| ![Mirror input](docs/screenshots/mirror.png) | ![Macros & bindings](docs/screenshots/macros.png) |
+| **Mirror input**: type on both PCs at once | **Macros & key bindings** |
+| ![Clipboard & sync](docs/screenshots/clipboard.png) | ![Security](docs/screenshots/security.png) |
+| **Clipboard & file copy** | **Security and access control** |
+
 ## Features
 
 - **Keyboard and mouse sharing** over the LAN. Move the pointer across a chosen
@@ -142,9 +155,11 @@ both PCs: they must run the same version.
 ## Publishing a release
 
 1. Raise `version` in `Cargo.toml`.
-2. `.elease.ps1` builds `dist\inswitch.exe` and `dist\InSwitch-Setup.exe`
+2. `.
+elease.ps1` builds `dist\inswitch.exe` and `dist\InSwitch-Setup.exe`
    (needs Inno Setup: `winget install JRSoftware.InnoSetup`).
-3. `.elease.ps1 -Publish -Notes "What changed"` also creates the GitHub
+3. `.
+elease.ps1 -Publish -Notes "What changed"` also creates the GitHub
    release `vX.Y.Z` with the installer attached, using the GitHub CLI (`gh`).
 
 The repository must be public so the app can download releases without

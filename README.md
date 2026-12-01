@@ -8,6 +8,10 @@ with a tray icon and a Windows 11 style settings window.
 
 ## Screenshots
 
+InSwitch follows the Windows light or dark theme. Full screenshots in each
+theme are in [docs/screenshots/light](docs/screenshots/light) and
+[docs/screenshots/dark](docs/screenshots/dark).
+
 | | |
 |---|---|
 | ![Home](docs/screenshots/home.png) | ![Monitor setup](docs/screenshots/layout.png) |
